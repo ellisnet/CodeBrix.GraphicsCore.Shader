@@ -146,6 +146,8 @@ shader-native-tools/ holds all of it:
     smoke-test.c                           loads a finished library by its path
                                            and calls every function
     revendor.sh                            regenerates vendor/
+    unstripped/                            the debug symbols of the shipped
+                                           libraries (committed, never packed)
     target/, output/                       working folders (git-ignored)
 
 A library is built from this repository alone; nothing is downloaded. Tools of
@@ -156,7 +158,7 @@ EVERY BUILD, on every platform:
   1. runs the Rust tests for the target;
   2. builds the library in release mode from vendor/, with no path of the build
      machine in it;
-  3. strips it; the debug symbols stay in output/<rid>/;
+  3. strips it, keeping the debug symbols apart (Windows: the .pdb);
   4. checks it: architecture, exports (exactly the functions the C header
      declares), dependencies (the system's own only), no path of the build
      machine, what the platform needs besides (below), and the smoke test on the
@@ -164,7 +166,8 @@ EVERY BUILD, on every platform:
   5. writes .provenance.txt: compiler, linker, hashes of the sources, of the
      vendored crates and of the library, what it needs;
   6. ADOPTS it: copies the library, its licence text and .provenance.txt into
-     src/CodeBrix.GraphicsCore.Shader.<Platform>/runtimes/<rid>/native/. This
+     src/CodeBrix.GraphicsCore.Shader.<Platform>/runtimes/<rid>/native/, and its
+     debug symbols into unstripped/<rid>/ (unstripped/README.txt). This
      happens only when every check ran and passed. ADOPT=0 in the environment
      (-NoAdopt on Windows) leaves the result in output/<rid>/.
 
@@ -217,16 +220,17 @@ WINDOWS (on an x64 machine; both)
     rustup target add x86_64-pc-windows-msvc aarch64-pc-windows-msvc --toolchain stable
   The C runtime is linked in, so the DLL needs no redistributable. An x64
   machine cannot run the arm64 library: -AdoptCrossBuild adopts it when every
-  other check passed, and .provenance.txt says that the tests did not run. On an ARM64
-  Windows machine build-win-arm64.ps1 runs everything and needs no switch.
+  other check passed. On an ARM64 Windows machine build-win-arm64.ps1 runs
+  everything and needs no switch.
 
 A GOOD RUN prints one "[ok]" line for each check (Linux prints the checks only
 when one fails), then the text of .provenance.txt, and ends with
 "adopted into src/...". A failed one prints "[FAIL]" or an error, ends with exit
-code 1 and changes nothing under src/.
+code 1 and changes nothing under src/ or unstripped/.
 
 AFTER A LIBRARY IS ADOPTED, on that same machine: build the solution in Release,
-run the tests (they use the library just adopted), and commit the three files.
+run the tests (they use the library just adopted), and commit the three files
+together with unstripped/<rid>/: symbols fit only the build they come from.
 The packages themselves are packed once, on one machine, when all seven
 libraries are committed (PACKAGING AND PUBLISHING).
 

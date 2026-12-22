@@ -1,0 +1,11 @@
+PROVENANCE of codebrix_graphicscore_shader.dll (win-arm64), written by shader-native-tools/windows/build-win-arm64.ps1
+built           2026-12-22 20:00:09 UTC
+compiler        rustc 1.100.1 (20ddd0171 2026-11-25)
+linker          Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37032 for ARM64, Windows SDK 10.0.26100.0
+naga            29.0.3
+sources         sha256 957f7eeb75244be5e25793c23b20ec70ead5024d5ba5160ef4c3beb3428304da
+vendored crates sha256 9dd149006375ba700aed6141f1fe428a0b7a7505d95f549c71692f43f53be081
+library         sha256 62d7e850c9d6cd41cf3cf4e02140122a1646d767b9e3825b189045e0ec0332ea, 1392640 bytes
+machine         0xAA64
+exports         the 8 functions of the header
+needs           bcryptprimitives.dll KERNEL32.dll ntdll.dll api-ms-win-core-synch-l1-2-0.dll

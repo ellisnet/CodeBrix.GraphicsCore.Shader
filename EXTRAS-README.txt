@@ -29,6 +29,8 @@ NATIVE TOOLS
         windows/           the Windows builds (x64, arm64), run on Windows
         licenses/          the licence text shipped beside each library, and
                            the script that composes it
+        unstripped/        the debug symbols of the shipped libraries, for
+                           reading crash dumps
         smoke-test.c       loads a finished library and calls every function
         revendor.sh        regenerates vendor/
 

@@ -433,6 +433,8 @@ FodyWeavers.xsd
 !shader-native-tools/vendor/**
 # The pins of the native builds (the template ignores *.env).
 !/shader-native-tools/linux/pins.env
+# The debug symbols of the shipped libraries (the template ignores *.pdb).
+!/shader-native-tools/unstripped/**
 # Rust build output, and the native builds with the C libraries they link against. The shipped
 # libraries are committed in src/CodeBrix.GraphicsCore.Shader.<Platform>/runtimes/.
 /shader-native-tools/target/

@@ -9,7 +9,8 @@
 # its licence text and .provenance.txt into the platform package's project.
 #
 # The C runtime is linked in (+crt-static), so the DLL needs no Visual C++ redistributable, and
-# /Brepro keeps time stamps out of it. The debug symbols (.pdb) stay in ..\output\<rid>\.
+# /Brepro keeps time stamps out of it. The debug symbols (.pdb) are not shipped: they go to
+# ..\unstripped\<rid>\ when the library is adopted.
 #
 # NEEDS (checked, named, never installed):
 #   * Visual Studio 2022 or newer, or its Build Tools, with the workload "Desktop development
@@ -315,7 +316,7 @@ function Invoke-WindowsBuild {
         Copy-Item -LiteralPath $built -Destination $dll
         $pdb = [System.IO.Path]::ChangeExtension($built, '.pdb')
         if (Test-Path -LiteralPath $pdb) { Copy-Item -LiteralPath $pdb -Destination $outDir }
-        else { Write-Host '  [note] no .pdb was made' }
+        else { throw "cargo made no $pdb; ..\Cargo.toml's release profile has to have debug = true." }
         Copy-Item -LiteralPath (Join-Path $toolsDir "licenses\$license") -Destination $outDir
 
         # The smoke test, for the same architecture, with the C runtime linked in.
@@ -337,9 +338,10 @@ function Invoke-WindowsBuild {
     $lock = Get-Content -LiteralPath (Join-Path $toolsDir 'Cargo.lock') -Raw
     $naga = [regex]::Match($lock, 'name = "naga"\r?\nversion = "([^"]+)"').Groups[1].Value
     $sdk = if ($env:WindowsSDKVersion) { $env:WindowsSDKVersion.TrimEnd('\') } else { 'unknown' }
-    $tests = if (-not $CanRun) { 'NOT RUN: built on a machine that cannot run the library' }
-             elseif ($complete) { 'Rust tests and smoke test passed' }
-             else { 'A CHECK FAILED' }
+    # A cross build has no "tests" line, unless one of its checks failed.
+    $tests = if ($complete) { 'Rust tests and smoke test passed' }
+             elseif (-not $onlyUnrun) { 'A CHECK FAILED' }
+             else { $null }
     $provenance = @(
         "PROVENANCE of $library ($Rid), written by shader-native-tools/windows/$ScriptName"
         "built           $((Get-Date).ToUniversalTime().ToString('yyyy-MM-dd HH:mm:ss')) UTC"
@@ -352,7 +354,7 @@ function Invoke-WindowsBuild {
         "machine         $('0x{0:X4}' -f $ExpectedMachine)"
         "exports         the $($script:ExportCount) functions of the header"
         "needs           $($script:Dependents)"
-        "tests           $tests"
+        if ($tests) { "tests           $tests" }
     ) -join "`n"
     # LF line ends and no byte order mark, as on the other platforms.
     [System.IO.File]::WriteAllText((Join-Path $outDir '.provenance.txt'), "$provenance`n")
@@ -373,6 +375,14 @@ function Invoke-WindowsBuild {
     foreach ($name in @($library, $license, '.provenance.txt')) {
         Copy-Item -LiteralPath (Join-Path $outDir $name) -Destination (Join-Path $repoDir $package) -Force
     }
+    # The debug symbols of the very library that was adopted (..\unstripped\README.txt).
+    $symbols = Join-Path $toolsDir "unstripped\$Rid"
+    $pdbName = "$($pins['LIBRARY_BASE_NAME']).pdb"
+    if (Test-Path -LiteralPath $symbols) { Remove-Item -LiteralPath $symbols -Recurse -Force }
+    $null = New-Item -ItemType Directory -Path $symbols -Force
+    Copy-Item -LiteralPath (Join-Path $outDir $pdbName) -Destination $symbols
+    [System.IO.File]::WriteAllText((Join-Path $symbols 'SHA256SUMS'), "$(Get-Sha256 (Join-Path $symbols $pdbName))  $pdbName`n")
+    Write-Host "debug symbols in shader-native-tools\unstripped\$Rid\"
     Write-Host "adopted into $package\"
     exit 0
 }

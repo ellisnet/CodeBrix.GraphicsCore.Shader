@@ -166,7 +166,8 @@ run_macos_build() {
     # Not a failure here: rustc passes the linker's own remarks on as warnings.
     if grep '^warning' "$output/cargo.log" > /dev/null; then echo "  [note] the build printed warnings (above)"; fi
 
-    # The unstripped twin and its .dSYM stay here, for reading crash addresses; never packed.
+    # The unstripped twin and its .dSYM, for reading crash addresses; they go to unstripped/ on
+    # adoption and are never packed.
     cp "$CARGO_TARGET_DIR/$triple/release/$LIBRARY" "$output/unstripped/$LIBRARY"
     dsymutil "$output/unstripped/$LIBRARY" -o "$output/unstripped/$LIBRARY.dSYM" || echo "  [note] dsymutil failed"
     cp "$output/unstripped/$LIBRARY" "$output/$LIBRARY"
@@ -212,5 +213,12 @@ PROVENANCE
     fi
     mkdir -p "$REPO_DIR/$package_dir"
     cp "$output/$LIBRARY" "$output/$LICENSE_NAME" "$output/.provenance.txt" "$REPO_DIR/$package_dir/"
+    # The unstripped twin and .dSYM of the very library that was adopted (../unstripped/README.txt).
+    rm -rf "$TOOLS_DIR/unstripped/$rid"
+    mkdir -p "$TOOLS_DIR/unstripped/$rid"
+    cp -R "$output/unstripped/." "$TOOLS_DIR/unstripped/$rid/"
+    (cd "$TOOLS_DIR/unstripped/$rid" \
+        && find lib* -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 > SHA256SUMS)
+    echo "debug symbols in shader-native-tools/unstripped/$rid/"
     echo "adopted into $package_dir/"
 }

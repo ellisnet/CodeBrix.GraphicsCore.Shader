@@ -103,7 +103,8 @@ build() {
         --lib -- -C link-arg="-Wl,-soname,$library" 2>&1 | tee "$output/cargo.log"
     if grep -q '^warning' "$output/cargo.log"; then fail "the build has warnings"; fi
 
-    # The unstripped twin stays here, for reading crash addresses; it is never packed.
+    # The unstripped twin, for reading crash addresses; it goes to unstripped/ on adoption and is
+    # never packed.
     cp "$CARGO_TARGET_DIR/$target/release/$library" "$output/unstripped/$library"
     cp "$output/unstripped/$library" "$output/$library"
     "$gnu-strip" --strip-unneeded "$output/$library"
@@ -172,6 +173,12 @@ PROVENANCE
     local package="src/CodeBrix.GraphicsCore.Shader.$platform/runtimes/$rid/native"
     mkdir -p "$repository/$package"
     cp "$output/$library" "$output/$LICENSE_NAME" "$output/.provenance.txt" "$repository/$package/"
+    # The unstripped twin of the very library that was adopted (../unstripped/README.txt).
+    rm -rf "$tools/unstripped/$rid"
+    mkdir -p "$tools/unstripped/$rid"
+    cp "$output/unstripped/$library" "$tools/unstripped/$rid/"
+    (cd "$tools/unstripped/$rid" && sha256sum "$library" > SHA256SUMS)
+    echo "debug symbols in shader-native-tools/unstripped/$rid/"
     echo "adopted into $package/"
 }
 
