@@ -1,0 +1,13 @@
+PROVENANCE of libcodebrix_graphicscore_shader.dylib (osx-arm64), written by shader-native-tools/macos/build-osx-arm64.sh
+built           2026-12-22 20:21:31 UTC
+compiler        rustc 1.100.1 (20ddd0171 2026-11-25)
+linker          Apple clang version 21.0.0 (clang-2100.5.3.3), macOS SDK 27.3
+naga            29.0.3
+sources         sha256 957f7eeb75244be5e25793c23b20ec70ead5024d5ba5160ef4c3beb3428304da
+vendored crates sha256 9dd149006375ba700aed6141f1fe428a0b7a7505d95f549c71692f43f53be081
+library         sha256 7ec5d93434af21890108e79f67c1dbedf23a13e8576e8481d1c466022c232d79, 1487264 bytes
+machine         arm64, LC_UUID 15ED883D-6CCD-3786-8E33-9DED83D6AC8B
+exports         the 8 functions of the header
+needs           /usr/lib/libSystem.B.dylib
+minimum macOS   11.0
+tests           Rust tests and smoke test passed
