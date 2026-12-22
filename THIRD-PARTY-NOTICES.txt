@@ -1,0 +1,193 @@
+THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
+
+This repository produces eight packages: CodeBrix.GraphicsCore.Shader (the
+managed library) and seven platform packages carrying its native library -
+CodeBrix.GraphicsCore.Shader.LinuxX64, .LinuxArm64, .LinuxRiscv64, .MacOSArm64,
+.MacOSX64, .WindowsX64 and .WindowsArm64. The managed code in all of them
+contains no third-party code. Two things in this repository and in the platform
+packages come from other people:
+
+  1. THE VENDORED RUST CRATES in shader-native-tools/vendor/, unmodified, as
+     their authors published them on crates.io. Each folder holds the licence
+     files its author publishes; the list below names them.
+
+  2. THE SHIPPED NATIVE LIBRARIES. The library in each platform package's
+     runtimes/<rid>/native/ folder (libcodebrix_graphicscore_shader.so /
+     .dylib, codebrix_graphicscore_shader.dll) has the crates marked "linked"
+     and the Rust standard library compiled into it. The translation itself is
+     done by one of them, naga, a part of the wgpu project
+     (https://github.com/gfx-rs/wgpu). On Windows the Microsoft C runtime is
+     linked in too. Beside each library is
+     LICENSE-CodeBrixGraphicsCoreShader.txt, made by
+     shader-native-tools/licenses/compose-license.sh, with this repository's
+     licence and the licence text of every component in that library. That file
+     is the complete notice for the library; it is not repeated here.
+
+The texts in shader-native-tools/licenses/texts/ (the Unicode License V3, and
+the MIT licence of the memchr crate) are used by that script for parts of the
+Rust standard library; they come from the licence files the Rust toolchain
+installs.
+
+Jeremy Ellis and contributors are not the authors of that third-party code.
+Jeremy Ellis and contributors license the CodeBrix.GraphicsCore.Shader project
+to you under the terms set forth in the LICENSE file, which is located at the
+root of this repository.
+
+If you have any questions about any third-party code noticed here, or if you
+believe that any third-party code has been included in
+CodeBrix.GraphicsCore.Shader in error, please open a new issue at:
+https://github.com/ellisnet/CodeBrix.GraphicsCore.Shader/issues
+
+================================================================================
+
+THE VENDORED CRATES
+-------------------
+
+"linked": compiled into the native library. "build only": used while compiling
+(procedural macros, build scripts) or for a target that is not built; nothing of
+it is in the library.
+
+  arrayvec 0.7.7
+    Licence: MIT OR Apache-2.0
+    Text:    LICENSE-APACHE LICENSE-MIT
+    Use:     linked
+  autocfg 1.5.1
+    Licence: Apache-2.0 OR MIT
+    Text:    LICENSE-APACHE LICENSE-MIT
+    Use:     build only
+  bit-set 0.9.1
+    Licence: Apache-2.0 OR MIT
+    Text:    LICENSE-APACHE LICENSE-MIT
+    Use:     linked
+  bit-vec 0.9.1
+    Licence: Apache-2.0 OR MIT
+    Text:    LICENSE-APACHE LICENSE-MIT
+    Use:     linked
+  bitflags 2.13.0
+    Licence: MIT OR Apache-2.0
+    Text:    LICENSE-APACHE LICENSE-MIT
+    Use:     linked
+  cfg-if 1.0.4
+    Licence: MIT OR Apache-2.0
+    Text:    LICENSE-APACHE LICENSE-MIT
+    Use:     linked
+  cfg_aliases 0.2.1
+    Licence: MIT
+    Text:    LICENSE NOTICES.md
+    Use:     build only
+  codespan-reporting 0.13.1
+    Licence: Apache-2.0
+    Text:    LICENSE
+    Use:     linked
+  crunchy 0.2.4
+    Licence: MIT
+    Text:    LICENSE
+    Use:     build only
+  equivalent 1.0.2
+    Licence: Apache-2.0 OR MIT
+    Text:    LICENSE-APACHE LICENSE-MIT
+    Use:     linked
+  fixedbitset 0.5.7
+    Licence: MIT OR Apache-2.0
+    Text:    LICENSE-APACHE LICENSE-MIT
+    Use:     linked
+  foldhash 0.1.5
+    Licence: Zlib
+    Text:    LICENSE
+    Use:     linked
+  foldhash 0.2.0
+    Licence: Zlib
+    Text:    LICENSE
+    Use:     linked
+  half 2.7.1
+    Licence: MIT OR Apache-2.0
+    Text:    LICENSE-APACHE LICENSE-MIT
+    Use:     linked
+  hashbrown 0.15.5
+    Licence: MIT OR Apache-2.0
+    Text:    LICENSE-APACHE LICENSE-MIT
+    Use:     linked
+  hashbrown 0.16.1
+    Licence: MIT OR Apache-2.0
+    Text:    LICENSE-APACHE LICENSE-MIT
+    Use:     linked
+  hashbrown 0.17.1
+    Licence: MIT OR Apache-2.0
+    Text:    LICENSE-APACHE LICENSE-MIT
+    Use:     linked
+  indexmap 2.14.0
+    Licence: Apache-2.0 OR MIT
+    Text:    LICENSE-APACHE LICENSE-MIT
+    Use:     linked
+  libm 0.2.16
+    Licence: MIT
+    Text:    LICENSE.txt
+    Use:     linked
+  log 0.4.33
+    Licence: MIT OR Apache-2.0
+    Text:    LICENSE-APACHE LICENSE-MIT
+    Use:     linked
+  naga 29.0.3
+    Licence: MIT OR Apache-2.0
+    Text:    LICENSE.APACHE LICENSE.MIT
+    Use:     linked
+  num-traits 0.2.19
+    Licence: MIT OR Apache-2.0
+    Text:    LICENSE-APACHE LICENSE-MIT
+    Use:     linked
+  once_cell 1.21.4
+    Licence: MIT OR Apache-2.0
+    Text:    LICENSE-APACHE LICENSE-MIT
+    Use:     linked
+  petgraph 0.8.3
+    Licence: MIT OR Apache-2.0
+    Text:    LICENSE-APACHE LICENSE-MIT
+    Use:     linked
+  proc-macro2 1.0.106
+    Licence: MIT OR Apache-2.0
+    Text:    LICENSE-APACHE LICENSE-MIT
+    Use:     build only
+  quote 1.0.45
+    Licence: MIT OR Apache-2.0
+    Text:    LICENSE-APACHE LICENSE-MIT
+    Use:     build only
+  rustc-hash 1.1.0
+    Licence: Apache-2.0/MIT
+    Text:    LICENSE-APACHE LICENSE-MIT
+    Use:     linked
+  spirv 0.4.0+sdk-1.4.341.0
+    Licence: Apache-2.0
+    Text:    none published; the text is this repository's LICENSE
+    Use:     linked
+  syn 2.0.118
+    Licence: MIT OR Apache-2.0
+    Text:    LICENSE-APACHE LICENSE-MIT
+    Use:     build only
+  thiserror 2.0.18
+    Licence: MIT OR Apache-2.0
+    Text:    LICENSE-APACHE LICENSE-MIT
+    Use:     linked
+  thiserror-impl 2.0.18
+    Licence: MIT OR Apache-2.0
+    Text:    LICENSE-APACHE LICENSE-MIT
+    Use:     build only
+  unicode-ident 1.0.24
+    Licence: (MIT OR Apache-2.0) AND Unicode-3.0
+    Text:    LICENSE-APACHE LICENSE-MIT LICENSE-UNICODE
+    Use:     build only
+  unicode-width 0.2.2
+    Licence: MIT OR Apache-2.0
+    Text:    COPYRIGHT LICENSE-APACHE LICENSE-MIT
+    Use:     linked
+  zerocopy 0.8.52
+    Licence: BSD-2-Clause OR Apache-2.0 OR MIT
+    Text:    LICENSE-APACHE LICENSE-BSD LICENSE-MIT
+    Use:     linked
+  zerocopy-derive 0.8.52
+    Licence: BSD-2-Clause OR Apache-2.0 OR MIT
+    Text:    LICENSE-APACHE LICENSE-BSD LICENSE-MIT
+    Use:     build only
+
+================================================================================
+
+END OF THIRD-PARTY SOFTWARE NOTICES AND INFORMATION

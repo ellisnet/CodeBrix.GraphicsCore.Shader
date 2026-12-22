@@ -1,0 +1,31 @@
+# git applies the LAST matching line: general rules first, specific ones after them.
+
+# LF on every platform, whatever core.autocrlf says.
+* text=auto eol=lf
+
+# Never touched by newline translation, wherever they live.
+*.png    binary
+*.spv    binary
+*.so     binary
+*.dylib  binary
+*.dll    binary
+*.pdb    binary
+*.a      binary
+*.lib    binary
+*.nupkg  binary
+
+# The vendored crates are byte for byte what their authors published (cargo checks every file
+# against a checksum), some of it with CRLF line endings.
+shader-native-tools/vendor/** -text
+
+# Licence texts as published, and the composed one that is shipped beside each native library.
+shader-native-tools/licenses/texts/** -text
+shader-native-tools/licenses/LICENSE-*.txt -text
+
+# The shipped native libraries and the licence texts beside them are packed exactly as they are on
+# disk: the packages hold the same bytes whichever system made the checkout. These lines have to
+# stay below the "*" rule.
+src/CodeBrix.GraphicsCore.Shader.*/runtimes/** -text
+src/CodeBrix.GraphicsCore.Shader.*/runtimes/**/*.so binary
+src/CodeBrix.GraphicsCore.Shader.*/runtimes/**/*.dylib binary
+src/CodeBrix.GraphicsCore.Shader.*/runtimes/**/*.dll binary

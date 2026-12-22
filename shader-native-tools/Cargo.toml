@@ -1,0 +1,28 @@
+# The native library of CodeBrix.GraphicsCore.Shader: SPIR-V in, WGSL out, by naga.
+
+[workspace]
+resolver = "3"
+members = ["crates/codebrix-graphicscore-shader"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+rust-version = "1.100"
+
+# Third-party crates: vendored in vendor/ at exactly the versions CodeBrix.WebGpu's native
+# library is built with (MAINTAINER-README.txt, BUMPING NAGA). naga is pinned with "=":
+# it moves only together with CodeBrix.WebGpu.
+[workspace.dependencies]
+naga = { version = "=29.0.3", default-features = false, features = ["spv-in", "wgsl-out"] }
+log = "0.4"
+
+# panic = "unwind" is a requirement, not a preference: a panic inside the translator is
+# caught at the C boundary and returned as an error. overflow-checks turns an arithmetic
+# wrap on damaged input into such a panic instead of a wrong shader.
+[profile.release]
+opt-level = 3
+debug = true
+panic = "unwind"
+overflow-checks = true

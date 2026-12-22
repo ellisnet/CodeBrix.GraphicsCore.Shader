@@ -424,3 +424,17 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# ------------------------------------------------------------------------------
+# CodeBrix.GraphicsCore.Shader only (everything above is the Visual Studio template)
+# ------------------------------------------------------------------------------
+# The vendored Rust crates are complete, whatever their folders and files are called:
+# cargo refuses a crate with a missing file.
+!shader-native-tools/vendor/**
+# The pins of the native builds (the template ignores *.env).
+!/shader-native-tools/linux/pins.env
+# Rust build output, and the native builds with the C libraries they link against. The shipped
+# libraries are committed in src/CodeBrix.GraphicsCore.Shader.<Platform>/runtimes/.
+/shader-native-tools/target/
+/shader-native-tools/output/
+/shader-native-tools/vendor.old/

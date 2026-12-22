@@ -1,0 +1,27 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitattributes" />
+    <File Path=".gitignore" />
+    <File Path="AGENT-README.txt" />
+    <File Path="EXTRAS-README.txt" />
+    <File Path="global.json" />
+    <File Path="icon-codebrix-128.png" />
+    <File Path="LICENSE" />
+    <File Path="MAINTAINER-README.txt" />
+    <File Path="nuget.config" />
+    <File Path="README-INDEX.txt" />
+    <File Path="README.md" />
+    <File Path="THIRD-PARTY-NOTICES.txt" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="tests/CodeBrix.GraphicsCore.Shader.Tests/CodeBrix.GraphicsCore.Shader.Tests.csproj" />
+  </Folder>
+  <Project Path="src/CodeBrix.GraphicsCore.Shader.LinuxArm64/CodeBrix.GraphicsCore.Shader.LinuxArm64.csproj" />
+  <Project Path="src/CodeBrix.GraphicsCore.Shader.LinuxRiscv64/CodeBrix.GraphicsCore.Shader.LinuxRiscv64.csproj" />
+  <Project Path="src/CodeBrix.GraphicsCore.Shader.LinuxX64/CodeBrix.GraphicsCore.Shader.LinuxX64.csproj" />
+  <Project Path="src/CodeBrix.GraphicsCore.Shader.MacOSArm64/CodeBrix.GraphicsCore.Shader.MacOSArm64.csproj" />
+  <Project Path="src/CodeBrix.GraphicsCore.Shader.MacOSX64/CodeBrix.GraphicsCore.Shader.MacOSX64.csproj" />
+  <Project Path="src/CodeBrix.GraphicsCore.Shader.WindowsArm64/CodeBrix.GraphicsCore.Shader.WindowsArm64.csproj" />
+  <Project Path="src/CodeBrix.GraphicsCore.Shader.WindowsX64/CodeBrix.GraphicsCore.Shader.WindowsX64.csproj" />
+  <Project Path="src/CodeBrix.GraphicsCore.Shader/CodeBrix.GraphicsCore.Shader.csproj" />
+</Solution>

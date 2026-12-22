@@ -1,0 +1,14 @@
+PROVENANCE of libcodebrix_graphicscore_shader.so (linux-x64), written by shader-native-tools/linux/build.sh
+built           2026-12-22 19:22:55 UTC
+compiler        rustc 1.100.1 (20ddd0171 2026-11-25)
+linker          x86_64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0
+C library       quay.io/pypa/manylinux_2_28_x86_64@sha256:a61875a2f84cab7df8de222ff12cabc08ff86eb4ad402ac90ba7bdaed9600cca
+naga            29.0.3
+sources         sha256 957f7eeb75244be5e25793c23b20ec70ead5024d5ba5160ef4c3beb3428304da
+vendored crates sha256 9dd149006375ba700aed6141f1fe428a0b7a7505d95f549c71692f43f53be081
+library         sha256 51d294bf6d86dbb89a055fb591cb3fe8515cfb3d54c60670a8c617278fd0b386, 1742680 bytes
+machine         Advanced Micro Devices X86-64
+exports         the 8 functions of the header
+needs           ld-linux-x86-64.so.2 libc.so.6 libdl.so.2 libgcc_s.so.1 libpthread.so.0
+oldest glibc    2.28
+tests           Rust tests and smoke test passed

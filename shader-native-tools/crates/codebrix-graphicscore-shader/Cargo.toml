@@ -1,0 +1,16 @@
+[package]
+name = "codebrix-graphicscore-shader"
+description = "Translates SPIR-V shader modules to WGSL behind a small C interface."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "codebrix_graphicscore_shader"
+crate-type = ["cdylib"]
+
+[dependencies]
+naga = { workspace = true }
+log = { workspace = true }

@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <!--
+    Every platform package project is referenced too: the tests check each one's names, and the native libraries they
+    carry (when present) are copied into this project's output under runtimes/<rid>/native/, so the tests run against
+    the one for the machine running them.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\CodeBrix.GraphicsCore.Shader\CodeBrix.GraphicsCore.Shader.csproj" />
+    <ProjectReference Include="..\..\src\CodeBrix.GraphicsCore.Shader.LinuxArm64\CodeBrix.GraphicsCore.Shader.LinuxArm64.csproj" />
+    <ProjectReference Include="..\..\src\CodeBrix.GraphicsCore.Shader.LinuxRiscv64\CodeBrix.GraphicsCore.Shader.LinuxRiscv64.csproj" />
+    <ProjectReference Include="..\..\src\CodeBrix.GraphicsCore.Shader.LinuxX64\CodeBrix.GraphicsCore.Shader.LinuxX64.csproj" />
+    <ProjectReference Include="..\..\src\CodeBrix.GraphicsCore.Shader.MacOSArm64\CodeBrix.GraphicsCore.Shader.MacOSArm64.csproj" />
+    <ProjectReference Include="..\..\src\CodeBrix.GraphicsCore.Shader.MacOSX64\CodeBrix.GraphicsCore.Shader.MacOSX64.csproj" />
+    <ProjectReference Include="..\..\src\CodeBrix.GraphicsCore.Shader.WindowsArm64\CodeBrix.GraphicsCore.Shader.WindowsArm64.csproj" />
+    <ProjectReference Include="..\..\src\CodeBrix.GraphicsCore.Shader.WindowsX64\CodeBrix.GraphicsCore.Shader.WindowsX64.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
+    <PackageReference Include="SilverAssertions.ApacheLicenseForever" Version="1.0.335.145" />
+  </ItemGroup>
+
+</Project>
