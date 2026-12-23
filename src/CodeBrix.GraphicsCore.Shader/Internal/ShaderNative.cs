@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
 
@@ -13,21 +14,14 @@ internal static unsafe class ShaderNative
 {
     internal const string LibraryName = "codebrix_graphicscore_shader";
 
+    private const string PackageId = "CodeBrix.GraphicsCore.Shader.ApacheLicenseForever";
+
     /// <summary>The major version of the C interface this code is written for.</summary>
     private const uint AbiMajor = 1;
 
-    /// <summary>The platform packages, by the runtime identifier each is for.</summary>
-    internal static readonly IReadOnlyDictionary<string, string> PlatformPackages =
-        new Dictionary<string, string>(StringComparer.Ordinal)
-        {
-            ["linux-x64"] = "CodeBrix.GraphicsCore.Shader.LinuxX64.ApacheLicenseForever",
-            ["linux-arm64"] = "CodeBrix.GraphicsCore.Shader.LinuxArm64.ApacheLicenseForever",
-            ["linux-riscv64"] = "CodeBrix.GraphicsCore.Shader.LinuxRiscv64.ApacheLicenseForever",
-            ["osx-arm64"] = "CodeBrix.GraphicsCore.Shader.MacOSArm64.ApacheLicenseForever",
-            ["osx-x64"] = "CodeBrix.GraphicsCore.Shader.MacOSX64.ApacheLicenseForever",
-            ["win-x64"] = "CodeBrix.GraphicsCore.Shader.WindowsX64.ApacheLicenseForever",
-            ["win-arm64"] = "CodeBrix.GraphicsCore.Shader.WindowsArm64.ApacheLicenseForever",
-        };
+    /// <summary>The runtime identifiers the package has a native library for.</summary>
+    internal static readonly IReadOnlyList<string> SupportedRuntimeIdentifiers =
+        ["linux-x64", "linux-arm64", "linux-riscv64", "osx-arm64", "osx-x64", "win-x64", "win-arm64"];
 
     private static readonly Lazy<string> Loaded = new(Load);
 
@@ -64,8 +58,8 @@ internal static unsafe class ShaderNative
         {
             throw new DllNotFoundException(
                 $"The native library {LibraryName} has interface version {version >> 16}.{version & 0xffff}, this "
-                + $"assembly needs version {AbiMajor}. Use the platform package of the same version as "
-                + "CodeBrix.GraphicsCore.Shader.");
+                + $"assembly needs version {AbiMajor}. Use the native library that comes in the same "
+                + $"{PackageId} package as the assembly.");
         }
         return Marshal.PtrToStringUTF8((IntPtr)cbshader_naga_version());
     }
@@ -81,7 +75,7 @@ internal static unsafe class ShaderNative
 
     /// <summary>
     /// Finds the library where .NET looks for it, else under <c>runtimes/</c> beside the application, where a project
-    /// reference to the platform package's project puts it.
+    /// reference to this project puts it.
     /// </summary>
     internal static IntPtr Find(
         Assembly assembly, DllImportSearchPath? searchPath, string baseDirectory, string runtimeIdentifier)
@@ -103,15 +97,16 @@ internal static unsafe class ShaderNative
         : runtimeIdentifier.StartsWith("osx-", StringComparison.Ordinal) ? $"lib{LibraryName}.dylib"
         : $"lib{LibraryName}.so";
 
-    /// <summary>Where the library is under a folder that holds the platform package's files.</summary>
+    /// <summary>Where the library is under a folder that holds the package's files.</summary>
     internal static string PathOfLibrary(string baseDirectory, string runtimeIdentifier) =>
         Path.Combine(baseDirectory, "runtimes", runtimeIdentifier, "native", FileNameOfLibrary(runtimeIdentifier));
 
     internal static string MissingMessage(string runtimeIdentifier) =>
         $"The native library {FileNameOfLibrary(runtimeIdentifier)} of CodeBrix.GraphicsCore.Shader could not be loaded. "
-        + (PlatformPackages.TryGetValue(runtimeIdentifier, out var package)
-            ? $"Add the package {package} to the application."
-            : $"CodeBrix.GraphicsCore.Shader has no platform package for {runtimeIdentifier}.");
+        + (SupportedRuntimeIdentifiers.Contains(runtimeIdentifier)
+            ? $"The package {PackageId} has it in runtimes/{runtimeIdentifier}/native/: check that it was deployed with "
+              + "the application, and that the system meets the requirements in the package's AGENT-README.txt."
+            : $"CodeBrix.GraphicsCore.Shader has no native library for {runtimeIdentifier}.");
 
     [DllImport(LibraryName)]
     internal static extern uint cbshader_abi_version();

@@ -54,7 +54,7 @@
     <Product>CodeBrix.GraphicsCore.Shader</Product>
     <Title>CodeBrix.GraphicsCore.Shader</Title>
     <Authors>Jeremy Ellis</Authors>
-    <Description>A .NET library that translates SPIR-V shader modules to WGSL, the shading language of WebGPU. A module that cannot be translated comes back as a result that says why, never as an exception. The native library it calls comes in one platform package per platform - for example CodeBrix.GraphicsCore.Shader.LinuxX64.ApacheLicenseForever - which the application adds for each platform it runs on.</Description>
+    <Description>A .NET library that translates SPIR-V shader modules to WGSL, the shading language of WebGPU. A module that cannot be translated comes back as a result that says why, never as an exception. The native library it calls is included for Linux (x64, arm64, riscv64), macOS (arm64, x64) and Windows (x64, arm64).</Description>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/ellisnet/CodeBrix.GraphicsCore.Shader</PackageProjectUrl>
     <RepositoryUrl>https://github.com/ellisnet/CodeBrix.GraphicsCore.Shader</RepositoryUrl>
@@ -65,7 +65,7 @@
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
     <IsPackable>true</IsPackable>
-    <PackageTags>shader;spirv;wgsl;webgpu;gpu;graphics;CodeBrix</PackageTags>
+    <PackageTags>shader;spirv;wgsl;webgpu;gpu;graphics;native;CodeBrix</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>
@@ -73,6 +73,37 @@
     <None Include="..\..\README.md" Pack="true" PackagePath="" />
     <None Include="..\..\AGENT-README.txt" Pack="true" PackagePath="" />
     <None Include="..\..\THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="" />
+  </ItemGroup>
+
+  <!--
+    The native library of every platform, with its composed licence text beside it. They are built by
+    shader-native-tools/, adopted into native_libraries/<rid>/ and committed there; nothing in this project builds
+    them.
+
+      * Pack: into the standard NuGet runtimes/<rid>/native folders, from which .NET takes the one of the platform an
+        application runs on. No separator at the end of PackagePath: it can put an empty segment into the path.
+      * Copy: into this project's output under runtimes/<rid>/native/, and from there into the output of the test
+        project, which references this one by ProjectReference and so receives no NuGet runtimes/ assets.
+
+    Every file is named, without a condition: a missing one stops the build instead of leaving a platform out of the
+    package. The .provenance.txt files and the README.txt there are never packed.
+  -->
+  <ItemGroup>
+    <_ShaderNativeFile Include="..\..\native_libraries\linux-x64\libcodebrix_graphicscore_shader.so" Rid="linux-x64" />
+    <_ShaderNativeFile Include="..\..\native_libraries\linux-x64\LICENSE-CodeBrixGraphicsCoreShader.txt" Rid="linux-x64" />
+    <_ShaderNativeFile Include="..\..\native_libraries\linux-arm64\libcodebrix_graphicscore_shader.so" Rid="linux-arm64" />
+    <_ShaderNativeFile Include="..\..\native_libraries\linux-arm64\LICENSE-CodeBrixGraphicsCoreShader.txt" Rid="linux-arm64" />
+    <_ShaderNativeFile Include="..\..\native_libraries\linux-riscv64\libcodebrix_graphicscore_shader.so" Rid="linux-riscv64" />
+    <_ShaderNativeFile Include="..\..\native_libraries\linux-riscv64\LICENSE-CodeBrixGraphicsCoreShader.txt" Rid="linux-riscv64" />
+    <_ShaderNativeFile Include="..\..\native_libraries\osx-arm64\libcodebrix_graphicscore_shader.dylib" Rid="osx-arm64" />
+    <_ShaderNativeFile Include="..\..\native_libraries\osx-arm64\LICENSE-CodeBrixGraphicsCoreShader.txt" Rid="osx-arm64" />
+    <_ShaderNativeFile Include="..\..\native_libraries\osx-x64\libcodebrix_graphicscore_shader.dylib" Rid="osx-x64" />
+    <_ShaderNativeFile Include="..\..\native_libraries\osx-x64\LICENSE-CodeBrixGraphicsCoreShader.txt" Rid="osx-x64" />
+    <_ShaderNativeFile Include="..\..\native_libraries\win-x64\codebrix_graphicscore_shader.dll" Rid="win-x64" />
+    <_ShaderNativeFile Include="..\..\native_libraries\win-x64\LICENSE-CodeBrixGraphicsCoreShader.txt" Rid="win-x64" />
+    <_ShaderNativeFile Include="..\..\native_libraries\win-arm64\codebrix_graphicscore_shader.dll" Rid="win-arm64" />
+    <_ShaderNativeFile Include="..\..\native_libraries\win-arm64\LICENSE-CodeBrixGraphicsCoreShader.txt" Rid="win-arm64" />
+    <None Include="@(_ShaderNativeFile)" Pack="true" PackagePath="runtimes/%(Rid)/native" Link="runtimes/%(Rid)/native/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

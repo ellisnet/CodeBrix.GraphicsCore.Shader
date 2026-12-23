@@ -3,8 +3,8 @@ shader-native-tools/unstripped - the debug symbols of the shipped libraries
 ================================================================================
 
 UNLIKE output/, THIS FOLDER IS COMMITTED. It keeps the debug symbols of every
-native library in ../../src/CodeBrix.GraphicsCore.Shader.<Platform>/runtimes/, so
-that a crash dump can be read long after the build. Nothing here is packed, and
+native library in ../../native_libraries/, so that a crash dump can be read long
+after the build. Nothing here is packed, and
 no build reads it.
 
 One folder per runtime identifier:

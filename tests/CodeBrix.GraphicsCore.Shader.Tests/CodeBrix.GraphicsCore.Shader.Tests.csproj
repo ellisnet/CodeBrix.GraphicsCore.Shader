@@ -5,19 +5,11 @@
   </PropertyGroup>
 
   <!--
-    Every platform package project is referenced too: the tests check each one's names, and the native libraries they
-    carry (when present) are copied into this project's output under runtimes/<rid>/native/, so the tests run against
-    the one for the machine running them.
+    The native libraries of every platform come along into this project's output under runtimes/<rid>/native/; the tests
+    run against the one for the machine running them.
   -->
   <ItemGroup>
     <ProjectReference Include="..\..\src\CodeBrix.GraphicsCore.Shader\CodeBrix.GraphicsCore.Shader.csproj" />
-    <ProjectReference Include="..\..\src\CodeBrix.GraphicsCore.Shader.LinuxArm64\CodeBrix.GraphicsCore.Shader.LinuxArm64.csproj" />
-    <ProjectReference Include="..\..\src\CodeBrix.GraphicsCore.Shader.LinuxRiscv64\CodeBrix.GraphicsCore.Shader.LinuxRiscv64.csproj" />
-    <ProjectReference Include="..\..\src\CodeBrix.GraphicsCore.Shader.LinuxX64\CodeBrix.GraphicsCore.Shader.LinuxX64.csproj" />
-    <ProjectReference Include="..\..\src\CodeBrix.GraphicsCore.Shader.MacOSArm64\CodeBrix.GraphicsCore.Shader.MacOSArm64.csproj" />
-    <ProjectReference Include="..\..\src\CodeBrix.GraphicsCore.Shader.MacOSX64\CodeBrix.GraphicsCore.Shader.MacOSX64.csproj" />
-    <ProjectReference Include="..\..\src\CodeBrix.GraphicsCore.Shader.WindowsArm64\CodeBrix.GraphicsCore.Shader.WindowsArm64.csproj" />
-    <ProjectReference Include="..\..\src\CodeBrix.GraphicsCore.Shader.WindowsX64\CodeBrix.GraphicsCore.Shader.WindowsX64.csproj" />
   </ItemGroup>
 
   <ItemGroup>

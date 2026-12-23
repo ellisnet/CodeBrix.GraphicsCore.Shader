@@ -7,7 +7,7 @@
 # Builds libcodebrix_graphicscore_shader.dylib from this repository alone: our crate in ../crates/,
 # every third-party crate in ../vendor/ (cargo runs offline), the pins in ../linux/pins.env. Then
 # it checks the library, writes .provenance.txt and - only when every check ran and passed - puts
-# the library, its licence text and .provenance.txt into the platform package's project.
+# the library, its licence text and .provenance.txt into native_libraries/<rid>/.
 #
 # NEEDS (checked, named, never installed):
 #   * the Xcode Command Line Tools:   xcode-select --install
@@ -125,15 +125,15 @@ verify_library() {
 
 # ----------------------------------------------------------------------------------------------
 # The whole build of one platform.
-#   $1 RID   $2 architecture   $3 Rust target   $4 package project's platform name
-#   $5 can this Mac run the architecture (yes | no)   $6 name of the calling script
+#   $1 RID   $2 architecture   $3 Rust target
+#   $4 can this Mac run the architecture (yes | no)   $5 name of the calling script
 # ADOPT=0 in the environment: build and check only.
 # Exit code 0: every check ran and passed (and the library was adopted, unless ADOPT=0).
 # ----------------------------------------------------------------------------------------------
 run_macos_build() {
-    local rid="$1" arch="$2" triple="$3" platform="$4" can_run="$5" script="$6"
+    local rid="$1" arch="$2" triple="$3" can_run="$4" script="$5"
     local output="$TOOLS_DIR/output/$rid" sep=$'\x1f' rust_sysroot tests uuid
-    local package_dir="src/CodeBrix.GraphicsCore.Shader.$platform/runtimes/$rid/native"
+    local adopted_dir="native_libraries/$rid"
 
     echo "=== $rid ($triple)"
     echo "--- prerequisites"
@@ -211,8 +211,8 @@ PROVENANCE
         echo "ADOPT=0: the result stays in shader-native-tools/output/$rid/"
         return
     fi
-    mkdir -p "$REPO_DIR/$package_dir"
-    cp "$output/$LIBRARY" "$output/$LICENSE_NAME" "$output/.provenance.txt" "$REPO_DIR/$package_dir/"
+    mkdir -p "$REPO_DIR/$adopted_dir"
+    cp "$output/$LIBRARY" "$output/$LICENSE_NAME" "$output/.provenance.txt" "$REPO_DIR/$adopted_dir/"
     # The unstripped twin and .dSYM of the very library that was adopted (../unstripped/README.txt).
     rm -rf "$TOOLS_DIR/unstripped/$rid"
     mkdir -p "$TOOLS_DIR/unstripped/$rid"
@@ -220,5 +220,5 @@ PROVENANCE
     (cd "$TOOLS_DIR/unstripped/$rid" \
         && find lib* -type f -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 > SHA256SUMS)
     echo "debug symbols in shader-native-tools/unstripped/$rid/"
-    echo "adopted into $package_dir/"
+    echo "adopted into $adopted_dir/"
 }

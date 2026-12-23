@@ -5,12 +5,10 @@ package
 ================================================================================
 
 This repository ships no sample applications, demos or command-line tools. The
-projects under src/ are packable; everything listed below exists only to build,
-test or document them. None of it is included in the
-CodeBrix.GraphicsCore.Shader.ApacheLicenseForever package or in the platform
-packages (CodeBrix.GraphicsCore.Shader.<Platform>.ApacheLicenseForever, which
-ship the native libraries that shader-native-tools/ builds, not the tools
-themselves).
+project under src/ is packable; everything listed below exists only to build,
+test or document it. None of it is included in the
+CodeBrix.GraphicsCore.Shader.ApacheLicenseForever package, which ships the
+native libraries that shader-native-tools/ builds, not the tools themselves.
 
 For runnable, compilable usage of the library, read the test project: the
 "WORKING EXAMPLES ON GITHUB" section of AGENT-README.txt maps each feature area
@@ -42,8 +40,8 @@ TEST PROJECT
 ============
     tests/CodeBrix.GraphicsCore.Shader.Tests/
 
-The only non-package project in the solution. xUnit v3; it references the seven
-platform projects, so their native libraries are in its output and the one for
-the machine it runs on is used. Run it as described in MAINTAINER-README.txt
+The only non-package project in the solution. xUnit v3; the native libraries of
+every platform are copied into its output and the one for the machine it runs on
+is used. Run it as described in MAINTAINER-README.txt
 (TESTING). Its shader modules are assembled word by word in SpirvModule.cs;
 there are no test assets from elsewhere.

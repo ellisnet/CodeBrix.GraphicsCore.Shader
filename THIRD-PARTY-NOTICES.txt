@@ -1,18 +1,16 @@
 THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
 
-This repository produces eight packages: CodeBrix.GraphicsCore.Shader (the
-managed library) and seven platform packages carrying its native library -
-CodeBrix.GraphicsCore.Shader.LinuxX64, .LinuxArm64, .LinuxRiscv64, .MacOSArm64,
-.MacOSX64, .WindowsX64 and .WindowsArm64. The managed code in all of them
-contains no third-party code. Two things in this repository and in the platform
-packages come from other people:
+This repository produces one package, CodeBrix.GraphicsCore.Shader: the managed
+library, and its native library for every supported platform. The managed code
+contains no third-party code. Two things in this repository and in the package
+come from other people:
 
   1. THE VENDORED RUST CRATES in shader-native-tools/vendor/, unmodified, as
      their authors published them on crates.io. Each folder holds the licence
      files its author publishes; the list below names them.
 
-  2. THE SHIPPED NATIVE LIBRARIES. The library in each platform package's
-     runtimes/<rid>/native/ folder (libcodebrix_graphicscore_shader.so /
+  2. THE SHIPPED NATIVE LIBRARIES. The library in each of the package's
+     runtimes/<rid>/native/ folders (libcodebrix_graphicscore_shader.so /
      .dylib, codebrix_graphicscore_shader.dll) has the crates marked "linked"
      and the Rust standard library compiled into it. The translation itself is
      done by one of them, naga, a part of the wgpu project

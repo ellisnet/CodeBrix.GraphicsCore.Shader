@@ -6,7 +6,7 @@
 # Builds codebrix_graphicscore_shader.dll from this repository alone: our crate in ..\crates\,
 # every third-party crate in ..\vendor\ (cargo runs offline), the pins in ..\linux\pins.env. Then
 # it checks the library, writes .provenance.txt and - when the checks passed - puts the library,
-# its licence text and .provenance.txt into the platform package's project.
+# its licence text and .provenance.txt into native_libraries\<rid>\.
 #
 # The C runtime is linked in (+crt-static), so the DLL needs no Visual C++ redistributable, and
 # /Brepro keeps time stamps out of it. The debug symbols (.pdb) are not shipped: they go to
@@ -260,7 +260,6 @@ function Invoke-WindowsBuild {
     param(
         [Parameter(Mandatory)][string] $Rid,
         [Parameter(Mandatory)][string] $Triple,
-        [Parameter(Mandatory)][string] $Platform,           # the package project's: WindowsX64, WindowsArm64
         [Parameter(Mandatory)][int]    $ExpectedMachine,
         [Parameter(Mandatory)][string] $VcVarsArchitecture,
         [Parameter(Mandatory)][bool]   $CanRun,
@@ -370,10 +369,10 @@ function Invoke-WindowsBuild {
         Write-Host "-NoAdopt: the result stays in shader-native-tools\output\$Rid\"
         exit 0
     }
-    $package = "src\CodeBrix.GraphicsCore.Shader.$Platform\runtimes\$Rid\native"
-    $null = New-Item -ItemType Directory -Path (Join-Path $repoDir $package) -Force
+    $adopted = "native_libraries\$Rid"
+    $null = New-Item -ItemType Directory -Path (Join-Path $repoDir $adopted) -Force
     foreach ($name in @($library, $license, '.provenance.txt')) {
-        Copy-Item -LiteralPath (Join-Path $outDir $name) -Destination (Join-Path $repoDir $package) -Force
+        Copy-Item -LiteralPath (Join-Path $outDir $name) -Destination (Join-Path $repoDir $adopted) -Force
     }
     # The debug symbols of the very library that was adopted (..\unstripped\README.txt).
     $symbols = Join-Path $toolsDir "unstripped\$Rid"
@@ -383,6 +382,6 @@ function Invoke-WindowsBuild {
     Copy-Item -LiteralPath (Join-Path $outDir $pdbName) -Destination $symbols
     [System.IO.File]::WriteAllText((Join-Path $symbols 'SHA256SUMS'), "$(Get-Sha256 (Join-Path $symbols $pdbName))  $pdbName`n")
     Write-Host "debug symbols in shader-native-tools\unstripped\$Rid\"
-    Write-Host "adopted into $package\"
+    Write-Host "adopted into $adopted\"
     exit 0
 }

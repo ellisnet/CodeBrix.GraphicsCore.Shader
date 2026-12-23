@@ -20,25 +20,13 @@ Note that the NuGet package ID and the namespace are different - there is no pac
 
 XML documentation (IntelliSense) ships alongside the assembly.
 
-CodeBrix.GraphicsCore.Shader has no dependencies other than .NET and its own native library. The native library is not in this package. An application adds the platform package for each platform it runs on itself:
+CodeBrix.GraphicsCore.Shader has no dependencies other than .NET and its own native library, which is included in the package for these platforms:
 
-| Platform | Package |
+| Platform | Runtime identifiers |
 |---|---|
-| Linux x64 | `CodeBrix.GraphicsCore.Shader.LinuxX64.ApacheLicenseForever` |
-| Linux arm64 | `CodeBrix.GraphicsCore.Shader.LinuxArm64.ApacheLicenseForever` |
-| Linux riscv64 | `CodeBrix.GraphicsCore.Shader.LinuxRiscv64.ApacheLicenseForever` |
-| macOS arm64 (Apple Silicon) | `CodeBrix.GraphicsCore.Shader.MacOSArm64.ApacheLicenseForever` |
-| macOS x64 (Intel) | `CodeBrix.GraphicsCore.Shader.MacOSX64.ApacheLicenseForever` |
-| Windows x64 | `CodeBrix.GraphicsCore.Shader.WindowsX64.ApacheLicenseForever` |
-| Windows arm64 | `CodeBrix.GraphicsCore.Shader.WindowsArm64.ApacheLicenseForever` |
-
-For example, for Linux x64:
-
-```
-dotnet add package CodeBrix.GraphicsCore.Shader.LinuxX64.ApacheLicenseForever
-```
-
-Without the matching package the project still compiles, and the first translation fails with a `DllNotFoundException` that names the package to add.
+| Linux | `linux-x64`, `linux-arm64`, `linux-riscv64` |
+| macOS | `osx-arm64` (Apple Silicon), `osx-x64` (Intel) |
+| Windows | `win-x64`, `win-arm64` |
 
 ## CodeBrix.GraphicsCore.Shader supports:
 

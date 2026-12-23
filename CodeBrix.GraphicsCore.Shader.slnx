@@ -16,12 +16,5 @@
   <Folder Name="/Tests/">
     <Project Path="tests/CodeBrix.GraphicsCore.Shader.Tests/CodeBrix.GraphicsCore.Shader.Tests.csproj" />
   </Folder>
-  <Project Path="src/CodeBrix.GraphicsCore.Shader.LinuxArm64/CodeBrix.GraphicsCore.Shader.LinuxArm64.csproj" />
-  <Project Path="src/CodeBrix.GraphicsCore.Shader.LinuxRiscv64/CodeBrix.GraphicsCore.Shader.LinuxRiscv64.csproj" />
-  <Project Path="src/CodeBrix.GraphicsCore.Shader.LinuxX64/CodeBrix.GraphicsCore.Shader.LinuxX64.csproj" />
-  <Project Path="src/CodeBrix.GraphicsCore.Shader.MacOSArm64/CodeBrix.GraphicsCore.Shader.MacOSArm64.csproj" />
-  <Project Path="src/CodeBrix.GraphicsCore.Shader.MacOSX64/CodeBrix.GraphicsCore.Shader.MacOSX64.csproj" />
-  <Project Path="src/CodeBrix.GraphicsCore.Shader.WindowsArm64/CodeBrix.GraphicsCore.Shader.WindowsArm64.csproj" />
-  <Project Path="src/CodeBrix.GraphicsCore.Shader.WindowsX64/CodeBrix.GraphicsCore.Shader.WindowsX64.csproj" />
   <Project Path="src/CodeBrix.GraphicsCore.Shader/CodeBrix.GraphicsCore.Shader.csproj" />
 </Solution>

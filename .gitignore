@@ -436,7 +436,7 @@ FodyWeavers.xsd
 # The debug symbols of the shipped libraries (the template ignores *.pdb).
 !/shader-native-tools/unstripped/**
 # Rust build output, and the native builds with the C libraries they link against. The shipped
-# libraries are committed in src/CodeBrix.GraphicsCore.Shader.<Platform>/runtimes/.
+# libraries are committed in native_libraries/.
 /shader-native-tools/target/
 /shader-native-tools/output/
 /shader-native-tools/vendor.old/

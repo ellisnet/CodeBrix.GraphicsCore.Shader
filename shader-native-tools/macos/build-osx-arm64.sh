@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================================
 # build-osx-arm64.sh - builds libcodebrix_graphicscore_shader.dylib for osx-arm64, checks it and
-#                      puts it into src/CodeBrix.GraphicsCore.Shader.MacOSArm64/
+#                      puts it into native_libraries/osx-arm64/
 # ==============================================================================================
 #
 #     ./build-osx-arm64.sh              build, check and adopt
@@ -20,4 +20,4 @@
 
 can_run=no
 if [ "$(uname -m)" = arm64 ]; then can_run=yes; fi
-run_macos_build osx-arm64 arm64 aarch64-apple-darwin MacOSArm64 "$can_run" build-osx-arm64.sh
+run_macos_build osx-arm64 arm64 aarch64-apple-darwin "$can_run" build-osx-arm64.sh

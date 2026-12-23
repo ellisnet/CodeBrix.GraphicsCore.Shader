@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the native library for Linux, checks it, and puts it with its licence text into the
-# platform package's project (../../src/CodeBrix.GraphicsCore.Shader.<Platform>/runtimes/...).
+# folder the package is packed from (../../native_libraries/<rid>/).
 #
 #   ./build.sh x64 | arm64 | riscv64 | all      build, check and adopt
 #   ADOPT=0 ./build.sh ...                      build and check only; the result stays in
@@ -59,19 +59,19 @@ build() {
     rid=linux-$arch
     case "$arch" in
         x64)
-            platform=LinuxX64 target=x86_64-unknown-linux-gnu gnu=x86_64-linux-gnu
+            target=x86_64-unknown-linux-gnu gnu=x86_64-linux-gnu
             machine="Advanced Micro Devices X86-64" emulator="" glibc_max=$GLIBC_MAX_X64
             image=$IMAGE_X64@$IMAGE_X64_DIGEST
             loader=lib64/ld-linux-x86-64.so.2
             ;;
         arm64)
-            platform=LinuxArm64 target=aarch64-unknown-linux-gnu gnu=aarch64-linux-gnu
+            target=aarch64-unknown-linux-gnu gnu=aarch64-linux-gnu
             machine="AArch64" emulator=qemu-aarch64 glibc_max=$GLIBC_MAX_ARM64
             image=$IMAGE_ARM64@$IMAGE_ARM64_DIGEST
             loader=lib/ld-linux-aarch64.so.1
             ;;
         riscv64)
-            platform=LinuxRiscv64 target=riscv64gc-unknown-linux-gnu gnu=riscv64-linux-gnu
+            target=riscv64gc-unknown-linux-gnu gnu=riscv64-linux-gnu
             machine="RISC-V" emulator=qemu-riscv64 glibc_max=$GLIBC_MAX_RISCV64
             image=$IMAGE_RISCV64@$IMAGE_RISCV64_DIGEST
             loader=lib/ld-linux-riscv64-lp64d.so.1
@@ -170,16 +170,16 @@ PROVENANCE
         echo "ADOPT=0: the result stays in shader-native-tools/output/$rid/"
         return
     fi
-    local package="src/CodeBrix.GraphicsCore.Shader.$platform/runtimes/$rid/native"
-    mkdir -p "$repository/$package"
-    cp "$output/$library" "$output/$LICENSE_NAME" "$output/.provenance.txt" "$repository/$package/"
+    local adopted="native_libraries/$rid"
+    mkdir -p "$repository/$adopted"
+    cp "$output/$library" "$output/$LICENSE_NAME" "$output/.provenance.txt" "$repository/$adopted/"
     # The unstripped twin of the very library that was adopted (../unstripped/README.txt).
     rm -rf "$tools/unstripped/$rid"
     mkdir -p "$tools/unstripped/$rid"
     cp "$output/unstripped/$library" "$tools/unstripped/$rid/"
     (cd "$tools/unstripped/$rid" && sha256sum "$library" > SHA256SUMS)
     echo "debug symbols in shader-native-tools/unstripped/$rid/"
-    echo "adopted into $package/"
+    echo "adopted into $adopted/"
 }
 
 cargo "+$RUST_TOOLCHAIN" fmt --check || fail "the Rust code is not formatted (cargo fmt)"

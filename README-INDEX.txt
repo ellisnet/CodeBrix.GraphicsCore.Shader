@@ -11,9 +11,7 @@ AGENT-README FILES (consumer documentation, one per NuGet package)
 ------------------------------------------------------------------
   AGENT-README.txt
       CodeBrix.GraphicsCore.Shader.ApacheLicenseForever - translates SPIR-V
-      shader modules to WGSL, the shading language of WebGPU. Also covers the
-      platform packages, such as
-      CodeBrix.GraphicsCore.Shader.LinuxX64.ApacheLicenseForever.
+      shader modules to WGSL, the shading language of WebGPU.
 
 MAINTAINER AND EXTRAS
 ---------------------
@@ -22,16 +20,14 @@ MAINTAINER AND EXTRAS
       provenance notes for maintainers.
   EXTRAS-README.txt
       The native tools and the test project.
-  src/CodeBrix.GraphicsCore.Shader.<Platform>/runtimes/<rid>/native/README.txt
-      The native files each platform package ships (one per platform:
-      LinuxX64, LinuxArm64, LinuxRiscv64, MacOSArm64, MacOSX64, WindowsX64,
-      WindowsArm64).
+  native_libraries/README.txt
+      The native files the package ships, one folder per runtime identifier.
 
 GENERAL
 -------
   README.md
-      Human-facing overview shown on GitHub and nuget.org (the package readme
-      of CodeBrix.GraphicsCore.Shader and of the platform packages).
+      Human-facing overview shown on GitHub and nuget.org (the package
+      readme).
   README-INDEX.txt
       This file.
   THIRD-PARTY-NOTICES.txt

@@ -12,35 +12,23 @@ source follows.
 
 PURPOSE AND SCOPE
 =================
-This repository produces the managed library and one platform package for each
-runtime identifier:
+This repository produces one package: the managed library, with its native
+library for every supported platform in it.
 
     PackageId:  CodeBrix.GraphicsCore.Shader.ApacheLicenseForever
     Assembly:   CodeBrix.GraphicsCore.Shader
     Project:    src/CodeBrix.GraphicsCore.Shader/CodeBrix.GraphicsCore.Shader.csproj
 
-    PackageId:  CodeBrix.GraphicsCore.Shader.<Platform>.ApacheLicenseForever
-    Assembly:   CodeBrix.GraphicsCore.Shader.<Platform>
-    Project:    src/CodeBrix.GraphicsCore.Shader.<Platform>/CodeBrix.GraphicsCore.Shader.<Platform>.csproj
+        RID                                        native library
+        linux-x64, linux-arm64, linux-riscv64      libcodebrix_graphicscore_shader.so
+        osx-arm64, osx-x64                         libcodebrix_graphicscore_shader.dylib
+        win-x64, win-arm64                         codebrix_graphicscore_shader.dll
 
-        <Platform>      RID             native library
-        LinuxX64        linux-x64       libcodebrix_graphicscore_shader.so
-        LinuxArm64      linux-arm64     libcodebrix_graphicscore_shader.so
-        LinuxRiscv64    linux-riscv64   libcodebrix_graphicscore_shader.so
-        MacOSArm64      osx-arm64       libcodebrix_graphicscore_shader.dylib
-        MacOSX64        osx-x64         libcodebrix_graphicscore_shader.dylib
-        WindowsX64      win-x64         codebrix_graphicscore_shader.dll
-        WindowsArm64    win-arm64       codebrix_graphicscore_shader.dll
-
-    License:    Apache-2.0 (LICENSE), the expression of every package. The
+    License:    Apache-2.0 (LICENSE), the expression of the package. The
                 licences of the third-party code in the native libraries are in
                 the text shipped beside each library and in
                 THIRD-PARTY-NOTICES.txt, not in the expression.
-    Consumer documentation of all of them: AGENT-README.txt (repo root)
-
-The main package does NOT depend on the platform packages: consumers add the
-platform package for each platform they run on. Each platform package depends on
-the main package.
+    Consumer documentation: AGENT-README.txt (repo root)
 
 The library is general: SPIR-V in, WGSL out. What one application needs done to
 its own shaders before or after belongs in that application.
@@ -50,15 +38,11 @@ REPOSITORY LAYOUT
 =================
     src/CodeBrix.GraphicsCore.Shader/   the managed library; Internal/ holds the
                                         binding to the native library
-    src/CodeBrix.GraphicsCore.Shader.<Platform>/
-                                        the platform packages: the adopted
-                                        native library, its licence text and
-                                        .provenance.txt under
-                                        runtimes/<rid>/native/ (with a
-                                        README.txt), and the <Platform>Runtime
-                                        constants
+    native_libraries/<rid>/             the adopted native library of each
+                                        platform, its licence text and
+                                        .provenance.txt (README.txt there)
     tests/CodeBrix.GraphicsCore.Shader.Tests/
-                                        the tests of all of them
+                                        the tests
     shader-native-tools/                everything that builds the native
                                         library (NATIVE LIBRARY below)
 
@@ -93,16 +77,14 @@ BUILDING
     dotnet build --configuration Release CodeBrix.GraphicsCore.Shader.slnx
 
 The build must report 0 warnings and 0 errors, in Debug and Release.
-GenerateDocumentationFile is on for every packable project, so CS1591 is fixed
-by writing the doc comment - never with NoWarn.
+GenerateDocumentationFile is on, so CS1591 is fixed by writing the doc comment - never with NoWarn.
 
 dotnet does not build the native library and needs no Rust: the finished
-libraries are committed under runtimes/<rid>/native/ in the platform projects.
-Each platform project packs and copies its library and licence text only when
-they are present, so the solution also builds without them (the project prints a
-plain message, never a warning). The test project references every platform
-project and so gets their libraries in its output under runtimes/<rid>/native/,
-where ShaderNative looks after .NET's own search.
+libraries are committed under native_libraries/<rid>/. The project packs them
+and copies them to its output, and so to the test project's, under
+runtimes/<rid>/native/, where ShaderNative looks after .NET's own search. It
+names every file, without a condition: a missing one stops the build, so no
+package can leave a platform out.
 
 
 TESTING
@@ -166,8 +148,8 @@ EVERY BUILD, on every platform:
   5. writes .provenance.txt: compiler, linker, hashes of the sources, of the
      vendored crates and of the library, what it needs;
   6. ADOPTS it: copies the library, its licence text and .provenance.txt into
-     src/CodeBrix.GraphicsCore.Shader.<Platform>/runtimes/<rid>/native/, and its
-     debug symbols into unstripped/<rid>/ (unstripped/README.txt). This
+     native_libraries/<rid>/, and its debug symbols into unstripped/<rid>/
+     (unstripped/README.txt). This
      happens only when every check ran and passed. ADOPT=0 in the environment
      (-NoAdopt on Windows) leaves the result in output/<rid>/.
 
@@ -225,14 +207,15 @@ WINDOWS (on an x64 machine; both)
 
 A GOOD RUN prints one "[ok]" line for each check (Linux prints the checks only
 when one fails), then the text of .provenance.txt, and ends with
-"adopted into src/...". A failed one prints "[FAIL]" or an error, ends with exit
-code 1 and changes nothing under src/ or unstripped/.
+"adopted into native_libraries/...". A failed one prints "[FAIL]" or an error,
+ends with exit code 1 and changes nothing under native_libraries/ or
+unstripped/.
 
 AFTER A LIBRARY IS ADOPTED, on that same machine: build the solution in Release,
 run the tests (they use the library just adopted), and commit the three files
 together with unstripped/<rid>/: symbols fit only the build they come from.
-The packages themselves are packed once, on one machine, when all seven
-libraries are committed (PACKAGING AND PUBLISHING).
+The package itself is packed once, on one machine, when all seven libraries are
+committed (PACKAGING AND PUBLISHING).
 
 THE C INTERFACE (crates/codebrix-graphicscore-shader/include/)
   Additive only: never change or remove a function, a status, a flag or a struct
@@ -310,39 +293,29 @@ BUMPING NAGA
 ADDING A PLATFORM
   A native build for it (for another Linux architecture: a case in
   linux/build.sh and export-sysroot.sh, and its pins), a target in
-  licenses/compose-license.sh, a project like
-  CodeBrix.GraphicsCore.Shader.LinuxX64 in the solution and in the test project
-  with its <Platform>RuntimeTests, an entry in ShaderNative.PlatformPackages,
-  and the platform tables of the documents.
+  licenses/compose-license.sh, the two files of native_libraries/<rid>/ in the
+  csproj, an entry in ShaderNative.SupportedRuntimeIdentifiers and in
+  ShaderNativeTests, and the platform tables of the documents.
 
 
 PACKAGING AND PUBLISHING
 ========================
-Every packable csproj carries the family's date-stamped version block
+The csproj carries the family's date-stamped version block
 (1.<years since 2026>.<UTC day of year>.<UTC minute of day>) and
-GeneratePackageOnBuild, so every build produces fresh packages under
-src/<project>/bin/<Configuration>/.
-
-The packages are published in LOCKSTEP: one build, one version, all pushed
-together - never a subset. The platform projects reference the main project by
-ProjectReference, and that stays so: at pack time it becomes a dependency on the
-main package at the version of that same build.
+GeneratePackageOnBuild, so every build produces a fresh package under
+src/CodeBrix.GraphicsCore.Shader/bin/<Configuration>/.
 
   1. Commit the native libraries of all seven platforms, each built from the
      same sources (compare the hashes in the .provenance.txt files).
-  2. Delete the old packages in src/*/bin/Release/.
+  2. Delete the old packages in src/CodeBrix.GraphicsCore.Shader/bin/Release/.
   3. dotnet build --configuration Release CodeBrix.GraphicsCore.Shader.slnx
-  4. See that all packages have one version: a build that crosses a minute makes
-     two. Build again if so.
-  5. Push the packages of that build, the main package first.
+  4. Push the package of that build.
 
-Each package contains its assembly and XML docs, icon-codebrix-128.png,
-README.md, AGENT-README.txt and THIRD-PARTY-NOTICES.txt. Each platform package
-also contains runtimes/<rid>/native/ with the native library and
+The package contains the assembly and its XML docs, icon-codebrix-128.png,
+README.md, AGENT-README.txt and THIRD-PARTY-NOTICES.txt, and for every platform
+runtimes/<rid>/native/ with the native library and
 LICENSE-CodeBrixGraphicsCoreShader.txt; README.txt and .provenance.txt stay
-behind. Unzip a package after any change to its pack lines. A platform package
-packed before its library was adopted has no runtimes/ folder: never publish
-one. Jeremy publishes.
+behind. Unzip the package after any change to the pack lines. Jeremy publishes.
 
 
 CODING CONVENTIONS

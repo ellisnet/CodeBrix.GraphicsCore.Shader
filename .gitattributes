@@ -23,9 +23,9 @@ shader-native-tools/licenses/texts/** -text
 shader-native-tools/licenses/LICENSE-*.txt -text
 
 # The shipped native libraries and the licence texts beside them are packed exactly as they are on
-# disk: the packages hold the same bytes whichever system made the checkout. These lines have to
+# disk: the package holds the same bytes whichever system made the checkout. These lines have to
 # stay below the "*" rule.
-src/CodeBrix.GraphicsCore.Shader.*/runtimes/** -text
-src/CodeBrix.GraphicsCore.Shader.*/runtimes/**/*.so binary
-src/CodeBrix.GraphicsCore.Shader.*/runtimes/**/*.dylib binary
-src/CodeBrix.GraphicsCore.Shader.*/runtimes/**/*.dll binary
+native_libraries/** -text
+native_libraries/**/*.so binary
+native_libraries/**/*.dylib binary
+native_libraries/**/*.dll binary

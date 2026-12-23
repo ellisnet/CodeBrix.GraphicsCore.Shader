@@ -1,9 +1,7 @@
 ================================================================================
 AGENT-README: CodeBrix.GraphicsCore.Shader
 A Guide for AI Coding Agents - CONSUMING the
-CodeBrix.GraphicsCore.Shader.ApacheLicenseForever NuGet package (and its
-platform packages, such as
-CodeBrix.GraphicsCore.Shader.LinuxX64.ApacheLicenseForever)
+CodeBrix.GraphicsCore.Shader.ApacheLicenseForever NuGet package
 ================================================================================
 
 OVERVIEW
@@ -21,8 +19,8 @@ comes out, in one static call: ShaderTranslator.Translate.
   * The library needs no GPU and no WebGPU implementation: it handles text and
     words only.
 
-The managed code is in this package. The native library it calls is in one
-platform package per platform, which the application adds itself.
+The managed code and the native library it calls, for every supported platform,
+are in this one package.
 
 Provenance: the translation is done by naga, the shader translator of the wgpu
 project, which is compiled into the native library. Details are in
@@ -33,27 +31,10 @@ INSTALLATION
 ============
     dotnet add package CodeBrix.GraphicsCore.Shader.ApacheLicenseForever
 
-and, for each platform the application runs on, its platform package (the
-application adds it itself; nothing pulls it in):
-
-  Linux x64
-    dotnet add package CodeBrix.GraphicsCore.Shader.LinuxX64.ApacheLicenseForever
-  Linux arm64
-    dotnet add package CodeBrix.GraphicsCore.Shader.LinuxArm64.ApacheLicenseForever
-  Linux riscv64
-    dotnet add package CodeBrix.GraphicsCore.Shader.LinuxRiscv64.ApacheLicenseForever
-  macOS arm64 (Apple Silicon)
-    dotnet add package CodeBrix.GraphicsCore.Shader.MacOSArm64.ApacheLicenseForever
-  macOS x64 (Intel)
-    dotnet add package CodeBrix.GraphicsCore.Shader.MacOSX64.ApacheLicenseForever
-  Windows x64
-    dotnet add package CodeBrix.GraphicsCore.Shader.WindowsX64.ApacheLicenseForever
-  Windows arm64
-    dotnet add package CodeBrix.GraphicsCore.Shader.WindowsArm64.ApacheLicenseForever
-
-An application that runs on several platforms adds every one of them. Use the
-same version of all the CodeBrix.GraphicsCore.Shader packages: they are
-published together.
+The native library of every supported platform is in the package; there is
+nothing else to add. .NET takes the one of the platform the application runs on.
+A build or publish for one runtime identifier (dotnet publish -r linux-x64)
+takes only that platform's library along.
 
   Package id:        CodeBrix.GraphicsCore.Shader.ApacheLicenseForever
   Assembly:          CodeBrix.GraphicsCore.Shader.dll
@@ -61,17 +42,14 @@ published together.
   License:           Apache-2.0
   Dependencies:      none
 
-  Platform packages: CodeBrix.GraphicsCore.Shader.<Platform>.ApacheLicenseForever,
-                     each with runtimes/<rid>/native/:
-                       LinuxX64 / LinuxArm64 / LinuxRiscv64 (linux-x64 /
-                         linux-arm64 / linux-riscv64):
+  Native libraries:  runtimes/<rid>/native/ in the package:
+                       linux-x64, linux-arm64, linux-riscv64:
                          libcodebrix_graphicscore_shader.so
-                       MacOSArm64 / MacOSX64 (osx-arm64 / osx-x64):
+                       osx-arm64, osx-x64:
                          libcodebrix_graphicscore_shader.dylib
-                       WindowsX64 / WindowsArm64 (win-x64 / win-arm64):
+                       win-x64, win-arm64:
                          codebrix_graphicscore_shader.dll
-                     (+ LICENSE-CodeBrixGraphicsCoreShader.txt)
-                     Each depends on the main package.
+                     each with LICENSE-CodeBrixGraphicsCoreShader.txt beside it
 
 Requirements at run time:
   Linux    a glibc-based distribution with glibc 2.28 or later (x64, arm64) or
@@ -82,11 +60,7 @@ Requirements at run time:
 
 KEY NAMESPACES / USINGS
 =======================
-    using CodeBrix.GraphicsCore.Shader;            // everything you call
-    using CodeBrix.GraphicsCore.Shader.LinuxX64;   // LinuxX64Runtime (names
-                                                   // only; one
-                                                   // <Platform>Runtime class
-                                                   // per platform package)
+    using CodeBrix.GraphicsCore.Shader;   // everything you call
 
 Calling code needs no AllowUnsafeBlocks.
 
@@ -109,7 +83,7 @@ ShaderTranslator (static class)
   static string NagaVersion { get; }
       The version of the translator inside the native library, as text such as
       "1.2.3". Loads the native library, so reading it at start-up is also a
-      check that the platform package is there.
+      check that the library is there.
 
 ShaderTranslationOptions (sealed class; init-only properties)
 -------------------------------------------------------------
@@ -211,16 +185,6 @@ ShaderTranslationStatus (enum)
                        feature that Features does not declare or WebGPU does not
                        have
 
-<Platform>Runtime (static class, one in each platform package)
---------------------------------------------------------------
-  LinuxX64Runtime, LinuxArm64Runtime, LinuxRiscv64Runtime, MacOSArm64Runtime,
-  MacOSX64Runtime, WindowsX64Runtime, WindowsArm64Runtime, each in the namespace
-  CodeBrix.GraphicsCore.Shader.<Platform>. Applications rarely need them.
-
-  const string RuntimeIdentifier             e.g. "linux-x64"
-  const string ShaderLibraryFileName         the native library's file name
-  const string ShaderLibraryLicenseFileName  the licence text beside it
-
 WHAT THE WGSL LOOKS LIKE
 ------------------------
   * A SPIR-V DescriptorSet becomes @group, a Binding becomes @binding, and a
@@ -274,15 +238,20 @@ ERROR MODEL
   ArgumentNullException        options is null
   ArgumentOutOfRangeException  an option is set to a value out of its range
   DllNotFoundException         the native library could not be loaded. The
-                               message names the platform package to add:
+                               message names the library and the folder it
+                               belongs in:
                                  The native library
                                  libcodebrix_graphicscore_shader.so of
                                  CodeBrix.GraphicsCore.Shader could not be
-                                 loaded. Add the package
-                                 CodeBrix.GraphicsCore.Shader.LinuxX64
-                                 .ApacheLicenseForever to the application.
-                               It is also thrown when the platform package is of
-                               another, incompatible version than the main one.
+                                 loaded. The package
+                                 CodeBrix.GraphicsCore.Shader
+                                 .ApacheLicenseForever has it in
+                                 runtimes/linux-x64/native/: check that it was
+                                 deployed with the application, ...
+                               The other causes are a system older than the
+                               requirements above, a platform the package has no
+                               library for (the message says so), and a library
+                               of another, incompatible version.
                                Once it has been thrown, every later call in the
                                process throws it again.
 
@@ -348,7 +317,7 @@ COMPLETE EXAMPLES
         }
     }
 
-3. SAY AT START-UP THAT THE PLATFORM PACKAGE IS MISSING
+3. CHECK AT START-UP THAT THE NATIVE LIBRARY LOADS
     using System;
     using CodeBrix.GraphicsCore.Shader;
 
@@ -376,7 +345,6 @@ MyShaderTool.csproj (put the current versions in; "dotnet add package" does):
       </PropertyGroup>
       <ItemGroup>
         <PackageReference Include="CodeBrix.GraphicsCore.Shader.ApacheLicenseForever" Version="..." />
-        <PackageReference Include="CodeBrix.GraphicsCore.Shader.LinuxX64.ApacheLicenseForever" Version="..." />
       </ItemGroup>
     </Project>
 
@@ -407,9 +375,10 @@ PERFORMANCE TIPS
 
 COMMON PITFALLS TO AVOID
 ========================
-  * FORGETTING THE PLATFORM PACKAGE. The project compiles without it and the
-    first call throws DllNotFoundException. Add the package for every platform
-    the application runs on, and read ShaderTranslator.NagaVersion at start-up.
+  * LEAVING THE NATIVE LIBRARY BEHIND. When the output of a build is copied by
+    hand, its runtimes/ folder has to go along; without it the first call throws
+    DllNotFoundException. Read ShaderTranslator.NagaVersion at start-up to find
+    out early.
   * NOT LOOKING AT Success. Translate does not throw for a bad module; Wgsl is
     just "". Check Success (or Status) and report Message.
   * PASSING BYTES IN THE WRONG ORDER. The words are in this machine's byte
@@ -454,8 +423,6 @@ WORKING EXAMPLES ON GITHUB
     https://github.com/ellisnet/CodeBrix.GraphicsCore.Shader/blob/main/tests/CodeBrix.GraphicsCore.Shader.Tests/ShaderTranslatorTests.cs
   SPIR-V modules assembled word by word:
     https://github.com/ellisnet/CodeBrix.GraphicsCore.Shader/blob/main/tests/CodeBrix.GraphicsCore.Shader.Tests/SpirvModule.cs
-  The names in a platform package:
-    https://github.com/ellisnet/CodeBrix.GraphicsCore.Shader/blob/main/tests/CodeBrix.GraphicsCore.Shader.Tests/LinuxX64RuntimeTests.cs
   Finding the native library, and the message when it is missing:
     https://github.com/ellisnet/CodeBrix.GraphicsCore.Shader/blob/main/tests/CodeBrix.GraphicsCore.Shader.Tests/Internal/ShaderNativeTests.cs
 
@@ -474,11 +441,11 @@ QUICK REFERENCE CARD
                   MaxOutputBytes
   Features        ShaderF16, ClipDistances, DualSourceBlending, PrimitiveIndex,
                   Subgroups, Norm16StorageTextures
-  Native check    ShaderTranslator.NagaVersion (DllNotFoundException names the
-                  package to add)
+  Native check    ShaderTranslator.NagaVersion (DllNotFoundException when the
+                  native library is missing)
   Threads         any number at once; each call blocks
   Target          .NET 10 or later; natives for linux-x64/arm64/riscv64,
-                  osx-arm64/x64, win-x64/arm64 (one platform package each)
+                  osx-arm64/x64, win-x64/arm64, all in the package
   License         Apache-2.0
 
 

@@ -25,13 +25,13 @@ public static unsafe class ShaderTranslator
     /// <summary>
     /// The version of naga, the translator inside the native library: <c>29.0.3</c>, for example.
     /// </summary>
-    /// <exception cref="DllNotFoundException">The platform package with the native library is missing.</exception>
+    /// <exception cref="DllNotFoundException">The native library could not be loaded.</exception>
     public static string NagaVersion => ShaderNative.NagaVersion;
 
     /// <summary>Translates a module with the default options.</summary>
     /// <param name="spirv">The words of the module, in the byte order of this machine.</param>
     /// <returns>The WGSL, or the reason why there is none; never null.</returns>
-    /// <exception cref="DllNotFoundException">The platform package with the native library is missing.</exception>
+    /// <exception cref="DllNotFoundException">The native library could not be loaded.</exception>
     public static ShaderTranslationResult Translate(ReadOnlySpan<uint> spirv) => Translate(spirv, DefaultOptions);
 
     /// <summary>Translates a module.</summary>
@@ -39,7 +39,7 @@ public static unsafe class ShaderTranslator
     /// <param name="options">How to translate it.</param>
     /// <returns>The WGSL, or the reason why there is none; never null.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="options"/> is null.</exception>
-    /// <exception cref="DllNotFoundException">The platform package with the native library is missing.</exception>
+    /// <exception cref="DllNotFoundException">The native library could not be loaded.</exception>
     public static ShaderTranslationResult Translate(ReadOnlySpan<uint> spirv, ShaderTranslationOptions options)
     {
         ArgumentNullException.ThrowIfNull(options);

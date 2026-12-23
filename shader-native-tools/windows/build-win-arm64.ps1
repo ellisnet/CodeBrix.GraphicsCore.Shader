@@ -1,6 +1,6 @@
 # =============================================================================================
 # build-win-arm64.ps1 - builds codebrix_graphicscore_shader.dll for win-arm64, checks it and puts
-#                       it into src\CodeBrix.GraphicsCore.Shader.WindowsArm64\
+#                       it into native_libraries\win-arm64\
 # =============================================================================================
 #
 # From any PowerShell prompt (the script sets up the compiler itself):
@@ -43,6 +43,6 @@ if (-not $native -and $env:PROCESSOR_ARCHITECTURE -ne 'AMD64') {
     throw "Run this in a 64-bit prompt; this one is $env:PROCESSOR_ARCHITECTURE."
 }
 $vcVarsArchitecture = if ($native) { 'arm64' } else { 'x64_arm64' }
-Invoke-WindowsBuild -Rid 'win-arm64' -Triple 'aarch64-pc-windows-msvc' -Platform 'WindowsArm64' -ExpectedMachine 0xAA64 `
+Invoke-WindowsBuild -Rid 'win-arm64' -Triple 'aarch64-pc-windows-msvc' -ExpectedMachine 0xAA64 `
                     -VcVarsArchitecture $vcVarsArchitecture -CanRun $native -ScriptName 'build-win-arm64.ps1' `
                     -NoAdopt:$NoAdopt -AdoptCrossBuild:$AdoptCrossBuild
